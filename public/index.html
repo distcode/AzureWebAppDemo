@@ -9,26 +9,54 @@
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <div>
-          <p class="eyebrow">Azure Web App Demo</p>
-          <h1>Matching Pairs</h1>
+        <div class="brand-block">
+          <img class="brand-logo" src="DIST_Logo_4c.svg" alt="DIST logo" />
+          <div>
+            <p class="eyebrow">Game Center by DIST</p>
+            <h1>Memory and Sudoku</h1>
+          </div>
         </div>
-        <button id="reset-button" class="reset-button" type="button">Reset Game</button>
       </header>
 
-      <section class="status-bar" aria-live="polite">
-        <div class="stat-card">
-          <span>Draws</span>
-          <strong id="draw-count">0</strong>
-        </div>
-        <div class="stat-card">
-          <span>Matches</span>
-          <strong id="match-count">0 / 8</strong>
-        </div>
-      </section>
+      <div class="game-layout">
+        <section class="game-panel" aria-label="Matching pairs game">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <p class="eyebrow">Memory Game</p>
+              <h2>Matching Pairs</h2>
+            </div>
+            <button id="reset-button" class="reset-button" type="button">Reset Game</button>
+          </div>
 
-      <p id="status-message" class="status-message">Find all matching pairs.</p>
-      <div id="game-board" class="game-board" aria-label="Memory card game"></div>
+          <section class="status-bar" aria-live="polite">
+            <div class="stat-card">
+              <span>Draws</span>
+              <strong id="draw-count">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Matches</span>
+              <strong id="match-count">0 / 8</strong>
+            </div>
+          </section>
+
+          <p id="status-message" class="status-message">Find all matching pairs.</p>
+          <div id="game-board" class="game-board" aria-label="Memory card game"></div>
+        </section>
+
+        <section class="game-panel" aria-label="Sudoku game">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <p class="eyebrow">Logic Puzzle</p>
+              <h2>Sudoku</h2>
+            </div>
+            <button id="sudoku-reset-button" class="reset-button secondary-button" type="button">Reset Sudoku</button>
+          </div>
+
+          <div id="sudoku-board" class="sudoku-board" aria-label="Sudoku board"></div>
+          <div id="sudoku-controls" class="sudoku-controls" aria-label="Sudoku number pad"></div>
+          <p id="sudoku-status" class="status-message sudoku-status">Select a cell and enter a number.</p>
+        </section>
+      </div>
     </main>
 
     <script src="app.js"></script>

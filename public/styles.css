@@ -1,14 +1,21 @@
 :root {
-  --bg-dark: #0f172a;
-  --panel-dark: #111827;
-  --panel-light: #1f2937;
-  --card-back: #2563eb;
-  --card-front: #f8fafc;
-  --text-light: #e2e8f0;
-  --text-muted: #94a3b8;
-  --accent: #22c55e;
-  --accent-2: #fbbf24;
-  --shadow: rgba(15, 23, 42, 0.35);
+  --brand-red: #e30613;
+  --brand-red-light: #f26f76;
+  --brand-red-dark: #b90410;
+  --brand-gray: #9d9d9c;
+  --brand-gray-dark: #5d5d5d;
+  --brand-ivory: #f4f3f1;
+  --brand-panel: #ffffff;
+  --brand-surface: #efefee;
+  --brand-text: #1d1d1d;
+  --brand-muted: #646464;
+  --brand-shadow: rgba(29, 29, 29, 0.12);
+  --card-back: var(--brand-red);
+  --card-front: #ffffff;
+  --text-light: #f8f8f8;
+  --text-muted: var(--brand-muted);
+  --accent: var(--brand-red);
+  --accent-2: var(--brand-red-dark);
 }
 
 * {
@@ -21,17 +28,17 @@ body {
   display: grid;
   place-items: center;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-  color: var(--text-light);
+  background: linear-gradient(135deg, var(--brand-ivory) 0%, #dfe0de 100%);
+  color: var(--brand-text);
 }
 
 .app-shell {
-  width: min(90vw, 760px);
-  background: rgba(17, 24, 39, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  width: min(96vw, 1100px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(157, 157, 156, 0.38);
   border-radius: 24px;
   padding: 24px;
-  box-shadow: 0 18px 45px var(--shadow);
+  box-shadow: 0 18px 45px var(--brand-shadow);
 }
 
 .topbar {
@@ -42,29 +49,73 @@ body {
   margin-bottom: 18px;
 }
 
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.2fr) minmax(320px, 1fr);
+  gap: 24px;
+}
+
+.game-panel {
+  background: rgba(244, 243, 241, 0.82);
+  border: 1px solid rgba(157, 157, 156, 0.28);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-title-wrap {
+  flex: 1;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  color: var(--brand-text);
+}
+
 .eyebrow {
   margin: 0 0 6px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.7rem;
-  color: var(--text-muted);
+  color: var(--brand-gray-dark);
 }
 
 h1 {
   margin: 0;
   font-size: clamp(2rem, 3vw, 2.6rem);
+  color: var(--brand-text);
 }
 
 .reset-button {
   border: none;
-  background: linear-gradient(135deg, var(--accent), #16a34a);
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-red-dark));
   color: white;
   font-weight: 700;
   padding: 0.8rem 1.2rem;
   border-radius: 12px;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 10px 18px rgba(34, 197, 94, 0.35);
+  box-shadow: 0 10px 18px rgba(227, 6, 19, 0.22);
 }
 
 .reset-button:hover {
@@ -79,8 +130,8 @@ h1 {
 }
 
 .stat-card {
-  background: var(--panel-light);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: var(--brand-panel);
+  border: 1px solid rgba(157, 157, 156, 0.28);
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
@@ -89,25 +140,96 @@ h1 {
 }
 
 .stat-card span {
-  color: var(--text-muted);
+  color: var(--brand-muted);
   font-size: 0.9rem;
 }
 
 .stat-card strong {
   font-size: 1.2rem;
+  color: var(--brand-text);
 }
 
 .status-message {
   min-height: 1.5em;
   margin: 0 0 18px;
-  color: var(--accent-2);
+  color: var(--brand-red-dark);
   font-weight: 600;
+}
+
+.sudoku-status {
+  margin-top: 14px;
+  margin-bottom: 0;
 }
 
 .game-board {
   display: grid;
   grid-template-columns: repeat(4, minmax(70px, 1fr));
   gap: 14px;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  border: 3px solid rgba(157, 157, 156, 0.7);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.08);
+}
+
+.sudoku-cell {
+  border: 1px solid rgba(29, 29, 29, 0.18);
+  background: #ffffff;
+  color: var(--brand-text);
+  aspect-ratio: 1;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sudoku-cell.fixed {
+  background: #f9dfe1;
+  color: var(--brand-red-dark);
+}
+
+.sudoku-cell.selected {
+  background: #f7c5cb;
+  box-shadow: inset 0 0 0 2px var(--brand-red);
+}
+
+.sudoku-cell:nth-child(3n) {
+  border-right: 2px solid rgba(29, 29, 29, 0.52);
+}
+
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 27),
+.sudoku-cell:nth-child(n + 46):nth-child(-n + 54),
+.sudoku-cell:nth-child(n + 73):nth-child(-n + 81) {
+  border-bottom: 2px solid rgba(29, 29, 29, 0.52);
+}
+
+.sudoku-controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sudoku-number {
+  border: none;
+  background: linear-gradient(135deg, #f6eff0, #f2d5d8);
+  border-radius: 10px;
+  color: var(--brand-text);
+  font-weight: 700;
+  padding: 0.7rem 0.5rem;
+  cursor: pointer;
+}
+
+.secondary-button {
+  background: linear-gradient(135deg, #f1f1ef, #dfdfdd);
+  color: var(--brand-text);
+  box-shadow: none;
 }
 
 .card {
@@ -145,21 +267,27 @@ h1 {
 }
 
 .card-back {
-  background: linear-gradient(135deg, var(--card-back), #1d4ed8);
+  background: linear-gradient(135deg, var(--brand-red-light), var(--brand-red));
   color: white;
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 20px rgba(227, 6, 19, 0.14);
 }
 
 .card-front {
   background: var(--card-front);
-  color: #0f172a;
+  color: var(--brand-text);
   transform: rotateY(180deg);
-  box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(29, 29, 29, 0.08);
 }
 
 .card.is-matched .card-front {
-  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  background: linear-gradient(135deg, #fbe2e5, #f5c1c7);
+  box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.18);
+}
+
+@media (max-width: 860px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 540px) {
@@ -167,9 +295,11 @@ h1 {
     padding: 18px;
   }
 
-  .topbar {
+  .brand-block,
+  .topbar,
+  .panel-header {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .reset-button {

@@ -5,6 +5,10 @@ const drawCountElement = document.getElementById('draw-count');
 const matchCountElement = document.getElementById('match-count');
 const statusElement = document.getElementById('status-message');
 const resetButton = document.getElementById('reset-button');
+const sudokuBoardElement = document.getElementById('sudoku-board');
+const sudokuControlsElement = document.getElementById('sudoku-controls');
+const sudokuResetButton = document.getElementById('sudoku-reset-button');
+const sudokuStatusElement = document.getElementById('sudoku-status');
 
 let deck = [];
 let firstCard = null;
@@ -140,5 +144,165 @@ function handleCardClick(cardId) {
   }, 800);
 }
 
+const sudokuPuzzle = [
+  [5, 3, 0, 0, 7, 0, 0, 0, 0],
+  [6, 0, 0, 1, 9, 5, 0, 0, 0],
+  [0, 9, 8, 0, 0, 0, 0, 6, 0],
+  [8, 0, 0, 0, 6, 0, 0, 0, 3],
+  [4, 0, 0, 8, 0, 3, 0, 0, 1],
+  [7, 0, 0, 0, 2, 0, 0, 0, 6],
+  [0, 6, 0, 0, 0, 0, 2, 8, 0],
+  [0, 0, 0, 4, 1, 9, 0, 0, 5],
+  [0, 0, 0, 0, 8, 0, 0, 7, 9]
+];
+
+const solvedSudoku = [
+  [5, 3, 4, 6, 7, 8, 9, 1, 2],
+  [6, 7, 2, 1, 9, 5, 3, 4, 8],
+  [1, 9, 8, 3, 4, 2, 5, 6, 7],
+  [8, 5, 9, 7, 6, 1, 4, 2, 3],
+  [4, 2, 6, 8, 5, 3, 7, 9, 1],
+  [7, 1, 3, 9, 2, 4, 8, 5, 6],
+  [9, 6, 1, 5, 3, 7, 2, 8, 4],
+  [2, 8, 7, 4, 1, 9, 6, 3, 5],
+  [3, 4, 5, 2, 8, 6, 1, 7, 9]
+];
+
+let selectedSudokuCell = null;
+let sudokuBoard = sudokuPuzzle.map((row) => [...row]);
+
+function cloneBoard(board) {
+  return board.map((row) => [...row]);
+}
+
+function renderSudoku() {
+  sudokuBoardElement.innerHTML = '';
+
+  sudokuBoard.forEach((row, rowIndex) => {
+    row.forEach((value, columnIndex) => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'sudoku-cell';
+      cell.textContent = value === 0 ? '' : String(value);
+
+      if (sudokuPuzzle[rowIndex][columnIndex] !== 0) {
+        cell.classList.add('fixed');
+      }
+
+      if (selectedSudokuCell && selectedSudokuCell.row === rowIndex && selectedSudokuCell.column === columnIndex) {
+        cell.classList.add('selected');
+      }
+
+      cell.addEventListener('click', () => {
+        selectedSudokuCell = { row: rowIndex, column: columnIndex };
+        renderSudoku();
+        sudokuStatusElement.textContent = 'Selected a cell. Use the number pad or keyboard.';
+      });
+
+      sudokuBoardElement.appendChild(cell);
+    });
+  });
+}
+
+function renderSudokuControls() {
+  sudokuControlsElement.innerHTML = '';
+
+  for (let value = 1; value <= 9; value += 1) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sudoku-number';
+    button.textContent = String(value);
+    button.addEventListener('click', () => {
+      if (!selectedSudokuCell) {
+        sudokuStatusElement.textContent = 'Select a cell first.';
+        return;
+      }
+
+      const { row, column } = selectedSudokuCell;
+
+      if (sudokuPuzzle[row][column] !== 0) {
+        sudokuStatusElement.textContent = 'That cell is fixed and cannot be changed.';
+        return;
+      }
+
+      sudokuBoard[row][column] = value;
+      renderSudoku();
+
+      if (JSON.stringify(sudokuBoard) === JSON.stringify(solvedSudoku)) {
+        sudokuStatusElement.textContent = 'Puzzle solved! Great job!';
+      } else {
+        sudokuStatusElement.textContent = `Placed ${value} in row ${row + 1}, column ${column + 1}.`;
+      }
+    });
+
+    sudokuControlsElement.appendChild(button);
+  }
+
+  const clearButton = document.createElement('button');
+  clearButton.type = 'button';
+  clearButton.className = 'sudoku-number';
+  clearButton.textContent = 'Clear';
+  clearButton.addEventListener('click', () => {
+    if (!selectedSudokuCell) {
+      sudokuStatusElement.textContent = 'Select a cell first.';
+      return;
+    }
+
+    const { row, column } = selectedSudokuCell;
+
+    if (sudokuPuzzle[row][column] !== 0) {
+      sudokuStatusElement.textContent = 'That cell is fixed and cannot be cleared.';
+      return;
+    }
+
+    sudokuBoard[row][column] = 0;
+    renderSudoku();
+    sudokuStatusElement.textContent = 'Cell cleared.';
+  });
+
+  sudokuControlsElement.appendChild(clearButton);
+}
+
+function resetSudoku() {
+  sudokuBoard = cloneBoard(sudokuPuzzle);
+  selectedSudokuCell = null;
+  sudokuStatusElement.textContent = 'Select a cell and enter a number.';
+  renderSudoku();
+}
+
+document.addEventListener('keydown', (event) => {
+  if (!selectedSudokuCell) {
+    return;
+  }
+
+  const { row, column } = selectedSudokuCell;
+
+  if (sudokuPuzzle[row][column] !== 0) {
+    return;
+  }
+
+  if (/^[1-9]$/.test(event.key)) {
+    sudokuBoard[row][column] = Number(event.key);
+    renderSudoku();
+
+    if (JSON.stringify(sudokuBoard) === JSON.stringify(solvedSudoku)) {
+      sudokuStatusElement.textContent = 'Puzzle solved! Great job!';
+    } else {
+      sudokuStatusElement.textContent = `Placed ${event.key} in row ${row + 1}, column ${column + 1}.`;
+    }
+
+    return;
+  }
+
+  if (event.key === 'Backspace' || event.key === 'Delete' || event.key === '0') {
+    sudokuBoard[row][column] = 0;
+    renderSudoku();
+    sudokuStatusElement.textContent = 'Cell cleared.';
+  }
+});
+
 resetButton.addEventListener('click', resetGame);
+sudokuResetButton.addEventListener('click', resetSudoku);
 resetGame();
+resetSudoku();
+renderSudokuControls();
