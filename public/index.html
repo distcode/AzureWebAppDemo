@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matching Pairs Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Azure Web App Demo</p>
+          <h1>Matching Pairs</h1>
+        </div>
+        <button id="reset-button" class="reset-button" type="button">Reset Game</button>
+      </header>
+
+      <section class="status-bar" aria-live="polite">
+        <div class="stat-card">
+          <span>Draws</span>
+          <strong id="draw-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Matches</span>
+          <strong id="match-count">0 / 8</strong>
+        </div>
+      </section>
+
+      <p id="status-message" class="status-message">Find all matching pairs.</p>
+      <div id="game-board" class="game-board" aria-label="Memory card game"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
