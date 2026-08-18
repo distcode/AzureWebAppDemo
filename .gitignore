@@ -34,3 +34,6 @@ coverage/
 # Temporary files
 tmp/
 temp/
+
+# Brand documentation
+DIST  Logo Manual 20210201.pdf

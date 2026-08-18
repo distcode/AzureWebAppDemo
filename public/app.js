@@ -144,18 +144,6 @@ function handleCardClick(cardId) {
   }, 800);
 }
 
-const sudokuPuzzle = [
-  [5, 3, 0, 0, 7, 0, 0, 0, 0],
-  [6, 0, 0, 1, 9, 5, 0, 0, 0],
-  [0, 9, 8, 0, 0, 0, 0, 6, 0],
-  [8, 0, 0, 0, 6, 0, 0, 0, 3],
-  [4, 0, 0, 8, 0, 3, 0, 0, 1],
-  [7, 0, 0, 0, 2, 0, 0, 0, 6],
-  [0, 6, 0, 0, 0, 0, 2, 8, 0],
-  [0, 0, 0, 4, 1, 9, 0, 0, 5],
-  [0, 0, 0, 0, 8, 0, 0, 7, 9]
-];
-
 const solvedSudoku = [
   [5, 3, 4, 6, 7, 8, 9, 1, 2],
   [6, 7, 2, 1, 9, 5, 3, 4, 8],
@@ -169,10 +157,43 @@ const solvedSudoku = [
 ];
 
 let selectedSudokuCell = null;
-let sudokuBoard = sudokuPuzzle.map((row) => [...row]);
+let sudokuBoard = [];
+let sudokuPuzzle = [];
 
 function cloneBoard(board) {
   return board.map((row) => [...row]);
+}
+
+function shuffle(items) {
+  const shuffled = [...items];
+
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+  }
+
+  return shuffled;
+}
+
+function generateSudokuPuzzle() {
+  const puzzle = cloneBoard(solvedSudoku);
+  const positions = [];
+
+  for (let row = 0; row < 9; row += 1) {
+    for (let column = 0; column < 9; column += 1) {
+      positions.push({ row, column });
+    }
+  }
+
+  const shuffledPositions = shuffle(positions);
+  const cellsToRemove = 40;
+
+  for (let index = 0; index < cellsToRemove; index += 1) {
+    const { row, column } = shuffledPositions[index];
+    puzzle[row][column] = 0;
+  }
+
+  return puzzle;
 }
 
 function renderSudoku() {
@@ -264,9 +285,17 @@ function renderSudokuControls() {
 }
 
 function resetSudoku() {
+  sudokuPuzzle = generateSudokuPuzzle();
   sudokuBoard = cloneBoard(sudokuPuzzle);
   selectedSudokuCell = null;
-  sudokuStatusElement.textContent = 'Select a cell and enter a number.';
+  sudokuStatusElement.textContent = 'New puzzle ready. Select a cell and enter a number.';
+  renderSudoku();
+}
+
+function solveSudoku() {
+  sudokuBoard = cloneBoard(solvedSudoku);
+  selectedSudokuCell = null;
+  sudokuStatusElement.textContent = 'Puzzle solved!';
   renderSudoku();
 }
 
@@ -303,6 +332,7 @@ document.addEventListener('keydown', (event) => {
 
 resetButton.addEventListener('click', resetGame);
 sudokuResetButton.addEventListener('click', resetSudoku);
+document.getElementById('sudoku-solve-button').addEventListener('click', solveSudoku);
 resetGame();
 resetSudoku();
 renderSudokuControls();
